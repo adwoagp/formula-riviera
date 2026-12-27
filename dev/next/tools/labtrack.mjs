@@ -1,0 +1,1 @@
+import fs from 'fs'; import { rig } from '../tests/rig.mjs'; const r = rig('redbullring', { hw: 6.5 }), d = r.T.def; fs.writeFileSync('dev/next/lab/track.json', JSON.stringify({ id: d.id, pts: d.pts, y: d.y, hl: d.hl, hr: d.hr, bank: d.bank, line: [...r.R.lat].map(v => +v.toFixed(2)) })); console.log('ok', r.T.N);

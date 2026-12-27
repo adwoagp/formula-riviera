@@ -1,0 +1,2 @@
+/* steps for snap.mjs: does changing circuits leave things behind on the graphics card? */
+const g=game;g.stop=1;const m=()=>{const i=g.R.info.memory;return JSON.stringify(i)};log('start',m());for(const id of ['redbullring','singapore','spa','bahrain','redbullring','singapore','spa','bahrain','redbullring']){await g.pick(g.TRACKS.find(t=>t.id===id));for(let k=0;k<3;k++){g.step(1/60);g.draw()}await gpu();log(id.padEnd(12),m(),'js',performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6)+' MB':'')}

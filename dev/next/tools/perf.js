@@ -1,0 +1,4 @@
+// steps for snap.mjs: milliseconds of processor and graphics card per picture, with the costliest passes
+const g=game;g.stop=1;const T=async(n)=>{for(let i=0;i<10;i++){g.step(1/60);g.draw()}await gpu();const R=g.R;await R.resolveTimestampsAsync('render');let a=performance.now();const K=40;for(let i=0;i<K;i++){g.step(1/60)}let b=performance.now();for(let i=0;i<K;i++)g.draw();let c=performance.now();await gpu();await R.resolveTimestampsAsync('render');const p=R.backend.timestampQueryPool.render;const m={};let tot=0;if(p&&p.timestamps)for(const[k,v]of p.timestamps){tot+=v}log(n+': step '+((b-a)/K).toFixed(2)+' draw cpu '+((c-b)/K).toFixed(2)+' gpu '+(R.info.render.timestamp/K).toFixed(2)+' ms')};
+const go=(t)=>{for(let i=0;i<60*t;i++)g.step(1/60)};
+g.S.mode='race';g.S.track='';for(const[tr,wx,v]of ARGS){g.S.wx=wx;if(g.T.id!==tr)await g.pick(g.TRACKS.find(t=>t.id===tr));g.begin();g.view=v;g.auto=.93;go(8);await T(tr+' '+wx+' view '+v)}

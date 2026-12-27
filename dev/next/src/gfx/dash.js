@@ -1,0 +1,18 @@
+// The display on the steering wheel: drawn like a real one, sharp, about 25 times a second.
+import * as THREE from 'three/webgpu';
+const F = '"FR",Bahnschrift,"Arial Narrow",sans-serif';
+export class Dash {
+  constructor() { const c = this.c = document.createElement('canvas'); c.width = 1280; c.height = 720; this.g = c.getContext('2d', { alpha: false }); const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; this.t = 0; this.k = ''; }
+  draw(dt, me, race, st) {
+    if ((this.t -= dt) > 0) return; this.t = .04; const g = this.g, W = 1280, H = 720; const T = (s, x, y, z, col, al = 'center', w = 700) => { g.font = `${w} ${z}px ${F}`; g.fillStyle = col; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }, box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    const v = String(Math.round(Math.max(0, me.vx) * 3.6)), gear = race.state === 'grid' ? 'N' : String(me.gear), d = st.delta, key = [v, gear, (me.lapT || 0).toFixed(1), me.ers.toFixed(2), d && d.toFixed(2), me.drsOpen, me.drsOk, st.boost, me.lap, me.pos, race.tyre, race.state].join(); if (key === this.k) return; this.k = key;
+    box(0, 0, W, H, '#020304'); box(0, 0, W, 6, '#30363a'); T(v, 215, 118, 168, '#fff'); T('km/h', 215, 222, 40, '#8b9499', 'center', 600); T(gear, 640, 218, 400, '#fff'); box(405, 20, 3, 400, '#262b2e'); box(872, 20, 3, 400, '#262b2e');
+    T(d === null || d === undefined ? '– –' : (d < 0 ? '−' : '+') + Math.abs(d).toFixed(2), 1078, 98, 118, d === null || d === undefined ? '#5d666b' : d < 0 ? '#3ddc74' : '#ff5d4a'); const m = Math.max(0, me.lapT || 0); T(Math.floor(m / 60) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + '.' + Math.floor(m * 10) % 10, 1078, 214, 92, '#fff');
+    T('LAP', 60, 330, 44, '#8b9499', 'left', 600); T(String(Math.max(1, me.lap || 1)) + (race.o.mode === 'race' ? '/' + race.o.laps : ''), 372, 330, 74, '#f3c53a', 'right'); T('P', 912, 330, 44, '#8b9499', 'left', 600); T(race.o.mode === 'race' ? String(me.pos || '') : '1', 1240, 330, 84, '#fff', 'right');
+    // tyres: front pair above, rear pair below, colour by how much of the grip is in use
+    const col = x => x > 1.08 ? '#d42a1c' : x > .82 ? '#d9a514' : '#1c8a45'; [[me.xf, 0, 0], [me.xf, 1, 0], [me.xr, 0, 1], [me.xr, 1, 1]].forEach(([x, a, b]) => { box(40 + a * 178, 420 + b * 92, 168, 82, col(x)); T(String(Math.round(88 + Math.min(1.6, x) * 14)), 124 + a * 178, 463 + b * 92, 62, '#fff'); });
+    const e = Math.max(0, Math.min(1, me.ers)); box(430, 446, 420, 60, '#15191b'); box(430, 446, 420 * e, 60, st.boost ? '#ffe27a' : '#f0b429'); T(Math.round(e * 100) + '', 640, 477, 50, '#0a0c0d'); T('BATTERY', 640, 546, 38, '#8b9499', 'center', 600);
+    box(900, 420, 340, 74, me.drsOpen ? '#1fae55' : me.drsOk ? '#d9a514' : '#15191b'); T('DRS', 1070, 459, 56, me.drsOpen || me.drsOk ? '#04110a' : '#4b5559'); box(900, 508, 340, 74, st.boost ? '#ffe27a' : '#15191b'); T('BOOST', 1070, 547, 56, st.boost ? '#161204' : '#4b5559');
+    box(0, 622, W, 3, '#262b2e'); T('BB', 50, 674, 44, '#8b9499', 'left', 600); T('56.5', 122, 674, 62, '#fff', 'left'); T('DIFF', 390, 674, 44, '#8b9499', 'left', 600); T('7', 500, 674, 62, '#ff6b57', 'left'); T('MIG', 690, 674, 44, '#8b9499', 'left', 600); T('4', 780, 674, 62, '#6fb7ff', 'left'); T('TYRE', 960, 674, 44, '#8b9499', 'left', 600); T({ S: 'SOFT', I: 'INTER', W: 'WET' }[race.tyre] || 'SOFT', 1240, 674, 62, { S: '#ff4a3a', I: '#3ddc74', W: '#58a6ff' }[race.tyre] || '#fff', 'right'); this.tex.needsUpdate = true;
+  }
+}

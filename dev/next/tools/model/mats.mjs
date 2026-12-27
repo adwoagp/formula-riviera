@@ -1,0 +1,11 @@
+// Surfaces used all over the car: c = colour (linear), r = roughness, m = metal, k = kind (see K in kit.mjs)
+import { K } from './kit.mjs';
+export const MAT = {
+  carbon: { c: [.026, .027, .029], r: .34, m: 0, k: K.carbon }, satin: { c: [.034, .035, .037], r: .50, m: 0, k: K.satin }, black: { c: [.012, .012, .013], r: .55, m: 0, k: K.plain }, matt: { c: [.014, .014, .015], r: .85, m: 0, k: K.plain }, rubber: { c: [.011, .011, .012], r: .78, m: 0, k: K.rubber },
+  alu: { c: [.58, .58, .60], r: .32, m: 1, k: K.metal }, aluDark: { c: [.20, .20, .21], r: .42, m: 1, k: K.metal }, ti: { c: [.36, .33, .30], r: .38, m: 1, k: K.metal }, steel: { c: [.48, .47, .45], r: .28, m: 1, k: K.metal }, bolt: { c: [.12, .12, .125], r: .40, m: 1, k: K.metal },
+  gold: { c: [.62, .40, .10], r: .30, m: 1, k: K.metal }, red: { c: [.46, .018, .014], r: .32, m: .9, k: K.metal }, blue: { c: [.020, .085, .42], r: .32, m: .9, k: K.metal }, orange: { c: [.62, .17, .012], r: .34, m: .9, k: K.metal }, green: { c: [.02, .24, .07], r: .34, m: .9, k: K.metal },
+  pRed: { c: [.42, .012, .010], r: .38, k: K.plain, m: 0 }, pYellow: { c: [.62, .42, .02], r: .42, k: K.plain, m: 0 }, pBlue: { c: [.012, .05, .30], r: .38, k: K.plain, m: 0 }, pGreen: { c: [.01, .20, .04], r: .38, k: K.plain, m: 0 }, pOrange: { c: [.62, .13, .008], r: .38, k: K.plain, m: 0 }, pWhite: { c: [.62, .62, .60], r: .42, k: K.plain, m: 0 }, pGrey: { c: [.16, .165, .17], r: .5, k: K.plain, m: 0 },
+  foam: { c: [.040, .042, .046], r: .72, m: 0, k: K.foam }, foamLight: { c: [.105, .108, .112], r: .92, m: 0, k: K.foam }, pipe: { c: [.20, .20, .205], r: .8, m: 0, k: K.foam }, cable: { c: [.013, .013, .014], r: .62, m: 0, k: K.plain }, paint: { c: [.35, .03, .02], r: .38, m: 0, k: K.paint }, lens: { c: [.006, .006, .007], r: .06, m: 0, k: K.lens },
+};
+/* cloth takes its colours from the team: a and b are places in that list (see SUIT in gfx/carmat.js): 0 suit, 1 second suit colour, 2 black, 3 glove, 4 glove second, 5 thin line, 6 white, 7 grey */
+export const cloth = (a, b = a, k = K.cloth) => ({ r: a / 8, m: b / 8, k, c: [[.16, .015, .012], [.45, .44, .42], [.016, .016, .018], [.50, .50, .48], [.24, .02, .015], [.55, .36, .06], [.6, .6, .58], [.10, .10, .105]][a] });

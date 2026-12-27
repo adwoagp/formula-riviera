@@ -1,0 +1,3 @@
+import { rig } from './rig.mjs'; import { Driver, flyingLap } from '../src/sim/driver.js';
+const id = process.argv[2] || 'redbullring', r = rig(id, { sweeps: 3, rho: 1.12 }); console.log(id, 'perfect', r.R.time.toFixed(2), 'vmax', (Math.max(...r.R.v) * 3.6).toFixed(0), 'vmin', (Math.min(...r.R.v) * 3.6).toFixed(0));
+for (const pace of [.93, .96, .98, 1]) { const D = new Driver(r.T, r.R.lat, r.R.path.k, r.R.v, { pace }); const q = flyingLap(r.car, D, { max: 130 }); console.log(' ', id, 'pace', pace, q.time.toFixed(2), 'dev', q.dev.toFixed(2), '@', q.wide.toFixed(3), 'off', q.off.toFixed(2), 'v', q.vmin?.toFixed(0), q.vmax?.toFixed(0), q.fail || ''); }

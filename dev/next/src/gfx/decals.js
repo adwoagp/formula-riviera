@@ -1,0 +1,14 @@
+// Names along the halo and on the backs of the mirrors, as thin strips just above the surface. They follow the tube: read from the driver's side and from the camera above the helmet.
+import * as THREE from 'three/webgpu'; import { vec2, vec3, float, texture, uv, smoothstep, fwidth, clamp } from 'three/tsl';
+const V = (...a) => new THREE.Vector3(...a);
+/* line of the halo, right half, from the front to the foot (tools/model/dims.mjs) */
+const HALO = [[0, .943, -.752], [.090, .9434, -.739], [.176, .9450, -.692], [.242, .9475, -.606], [.284, .9495, -.484], [.306, .9500, -.330], [.314, .9460, -.145], [.313, .9300, .030], [.305, .8960, .165], [.288, .8420, .270]], R = .0262;
+const curve = new THREE.CatmullRomCurve3([...HALO.slice(1).reverse().map(p => V(-p[0], p[1], p[2])), ...HALO.map(p => V(...p))], false, 'centripetal');
+/* [name (order of BRANDS), middle as a share of the line, length in m]: spread over the line, larger names in front */
+const SET = [[5, .085, .20], [12, .205, .20], [3, .322, .17], [0, .5, .19], [9, .678, .17], [4, .795, .20], [1, .915, .20]];
+export const haloNames = res => {
+  const P = [], N = [], U = [], I = [], L = curve.getLength(), a = V(), t = V(), up = V(0, 1, 0), out = V(), o = V(); let n = 0;
+  for (const [b, m, len] of SET) { const K = 26, J = 5, h = len / 8 / R; const col = b & 3, row = b >> 2; for (let i = 0; i <= K; i++) { const s = i / K, u = m + (s - .5) * len / L; curve.getPointAt(Math.min(1, Math.max(0, u)), a); curve.getTangentAt(Math.min(1, Math.max(0, u)), t); out.crossVectors(t, up).normalize(); /* away from the driver */ o.crossVectors(out, t).normalize(); for (let j = 0; j <= J; j++) { const q = j / J, w = 1.92 - h / 2 + h * q - .35; /* angle round the tube: 0 = outside, 90 degrees = top. The strip looks up and towards the driver */ const y = Math.sin(w), x = Math.cos(w), d = V().addScaledVector(o, y).addScaledVector(out, x); P.push(a.x + d.x * (R + .0009), a.y + d.y * (R + .0009), a.z + d.z * (R + .0009)); N.push(d.x, d.y, d.z); U.push((col + s) / 4, (row + 1 - q) / 16); if (i < K && j < J) { const c = n + i * (J + 1) + j; I.push(c, c + J + 1, c + 1, c + 1, c + J + 1, c + J + 2); } } } n += (K + 1) * (J + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+  const m = new THREE.MeshStandardNodeMaterial({ metalness: 0, roughness: .5, transparent: true, side: THREE.DoubleSide, depthWrite: false }); m.name = 'names on the halo'; const k = texture(res.names, uv()).x, f = clamp(fwidth(k).mul(.7), .08, .5); m.colorNode = vec3(.72, .72, .70); m.opacityNode = smoothstep(float(.5).sub(f), f.add(.5), k); const o3 = new THREE.Mesh(g, m); o3.name = 'names'; o3.receiveShadow = true; o3.frustumCulled = false; return o3;
+};

@@ -1,0 +1,3 @@
+// The nudge of nudge.mjs in the accepted driving (Extra) on the same spot
+import { real } from './rig.mjs'; import { ExtraCar } from '../src/sim/extra.js'; const R = real('shanghai'), T = R.T, s0 = T.L * .70;
+for (const as of [1, 2]) for (const kmh of [100, 250]) { const c = new ExtraCar(T, R.sp), v = kmh / 3.6; c.reset(s0, 0, v); const go = (s, n) => { for (let i = 0; i < n; i++) { c.step(1 / 240, { s, thr: .3, brk: 0, ers: 0, assist: as }); c.vx = v; } }; go(0, 120); const l = c.lat; go(.19, 240); console.log('accepted driving, help', as, kmh, 'km/h sideways', (c.lat - l).toFixed(2), 'm'); }

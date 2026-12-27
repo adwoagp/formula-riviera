@@ -1,0 +1,2 @@
+/* steps for snap.mjs (put tools/go.js before): changes the size of the picture while driving, as full screen, the window and the automatic coarser picture do; any graphics error shows in the output */
+for (const [id, wx] of [['redbullring', 'dry'], ['singapore', 'heavy']]) { await at(id, wx, 'race'); await go(4); for (const q of [1, 0, 2]) { g.S.gfx = q; window.dispatchEvent(new Event('resize')); await go(.6, q === 1 ? 'rs-' + id : null, 0); } log(id, 'sizes changed'); }

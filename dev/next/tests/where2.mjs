@@ -1,0 +1,2 @@
+// Where on the lap the test hand leaves the road: node where2.mjs <id> [pace]
+import { real } from './rig.mjs'; import { hand } from './hand.mjs'; const id = process.argv[2], R = real(id), T = R.T, c = R.car, st = c.step.bind(c), seen = {}; c.step = (h, u) => { st(h, u); if (c.off > 2) { const k = (c.s / T.L).toFixed(2); (seen[k] ||= [0, 0, 0])[0] += h; seen[k][1] = c.vx; seen[k][2] = c.lat; } }; hand(R, +(process.argv[3] || .8), {}); console.log(id, Object.entries(seen).map(([k, v]) => k + ': ' + v.map(x => x.toFixed(1)).join('/')).join('  '));

@@ -1,0 +1,3 @@
+// A simulated hand at normal pace (.8 and .9 of the limit, light help) on one circuit: seconds off the road. Run over all circuits with hands.sh
+import { real } from './rig.mjs'; import { hand } from './hand.mjs';
+import { LIGHT } from '../src/sim/help.js'; if (process.env.SET) Object.assign(LIGHT, JSON.parse(process.env.SET)); const id = process.argv[2], R = real(id); let o = id.padEnd(12); for (const bf of [.8, .9]) { const q = [5, 6].map(seed => hand(R, bf, { seed, wait: +(process.env.WAIT || 13) })); o += ` x${bf} lap ${(q[0].times[0] || 0).toFixed(1)} off ${q.map(r => r.off.toFixed(1)).join(' ')} s spin ${q.map(r => r.spin.toFixed(1)).join(' ')}${q.some(r => r.wall) ? ' LOST' : ''}   `; } console.log(o);

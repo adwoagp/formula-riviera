@@ -1,0 +1,2 @@
+// adds the finished grip tables to circuits that are already tuned: node dev/next/tools/addenv.mjs <id>
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { SPEC } from '../src/sim/car.js'; import { envelope, packEnv, GRIPS } from '../src/sim/lap.js'; const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '../data/pack', process.argv[2] + '.json'), t = JSON.parse(fs.readFileSync(f, 'utf8')), g = t.geo; g.env = GRIPS.map(q => packEnv(envelope({ ...SPEC, ...g.spec }, g.rho ?? 1.18, q))); fs.writeFileSync(f, JSON.stringify(t));

@@ -1,0 +1,11 @@
+{
+  "name": "formula-riviera",
+  "version": "12.0.0",
+  "private": true,
+  "description": "A realistic Formula One style racing game in one HTML file",
+  "type": "module",
+  "scripts": {
+    "build": "node dev/next/build.mjs src/main.js index.html --min --assets \"circuits.gz=data/circuits.gz,maps.bin=data/maps.bin,sky.jpg=data/sky.jpg,car.gz=data/car.gz\""
+  },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+}

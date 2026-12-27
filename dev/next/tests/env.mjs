@@ -1,0 +1,4 @@
+// The car on a flat field against the target table of docs/real-car-figures.md (section 12)
+import { SPEC, aeroV } from '../src/sim/car.js'; import { envelope, tables } from '../src/sim/lap.js'; const o = JSON.parse(process.argv[2] || '{}'), sp = { ...SPEC, ...o }, rho = 1.18, m = sp.m + sp.fuel, e = envelope(sp, rho, 1), t = tables(sp, rho, 1);
+const T = { 60: [1.8, 1.7, 1.0], 100: [2.6, 2.1, 1.55], 150: [3.5, 3.6, 1.5], 200: [5.0, 4.5, 1.05], 250: [6.0, 5.0, .68], 300: [6.3, 5.0, .34] };
+for (const k in T) { const v = k / 3.6, i = Math.round(v), D = .5 * rho * sp.CdA * v * v / m, a = Math.min(t.dr[0][i], t.P / v) - D - .13; console.log(k.padStart(3), 'km/h  side', (e.ay[i] / 9.81).toFixed(2), '/', T[k][0], '  brake', ((e.bx[i] + D) / 9.81).toFixed(2), '/', T[k][1], '  push', (a / 9.81).toFixed(2), '/', T[k][2]); }

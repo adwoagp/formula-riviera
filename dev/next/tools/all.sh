@@ -1,0 +1,3 @@
+# all circuits anew: outline -> lines -> grip so that the lap times are real -> one packed file. About two minutes, five at a time. bash dev/next/tools/all.sh [id ...]
+D="$(cd "$(dirname "$0")" && pwd)"; IDS="$*"; [ "$IDS" ] || IDS="monaco barcelona monza spa silverstone suzuka interlagos austin redbullring budapest zandvoort montreal melbourne shanghai bahrain jeddah miami madrid baku singapore mexico lasvegas lusail abudhabi imola nurburgring hockenheim sepang istanbul mugello riviera park forest harbour desert airfield"
+printf '%s\n' $IDS | xargs -P 5 -I{} bash -c "timeout 300 node \"$D/pack.mjs\" {} && timeout 300 node \"$D/tune.mjs\" {}"

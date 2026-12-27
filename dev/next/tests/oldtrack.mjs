@@ -1,0 +1,5 @@
+// The circuit outlines of the present game, as a stand-in until better data is there
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../src/30-tracks.js'), 'utf8');
+const a = src.indexOf('const REAL=['), b = src.indexOf('TRACKS.forEach(t=>{t.real=0}'); export const REAL = new Function(src.slice(a, b) + ';return REAL')();
+export const oldDef = (id, hw = 7.5) => { const t = REAL.find(t => t.id === id), p = []; let x = 0, z = 0; for (let i = 0; i < t.geo.length; i += 2) { x += t.geo[i] / 10; z += t.geo[i + 1] / 10; p.push([x, z]); } const n = p.length, hq = t.hts.concat([[1, t.hts[0][1]]]); const S = (a, b, x) => { const q = Math.min(1, Math.max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q); }; const y = p.map((_, i) => { const f = i / n; let k = 0; while (f > hq[k + 1][0]) k++; return hq[k][1] + (hq[k + 1][1] - hq[k][1]) * S(hq[k][0], hq[k + 1][0], f); }); return { id, name: t.name, len: t.len, pts: p, y, hl: p.map(() => hw), hr: p.map(() => hw), bank: p.map(() => 0), corners: t.corners, night: t.night }; };
