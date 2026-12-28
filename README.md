@@ -2,11 +2,13 @@
 
 A realistic Formula One style racing game in one HTML file. It runs in the browser and works without internet.
 
-![Cockpit at night](docs/cockpit.jpg)
+**[Play it in the browser](https://adwoagp.github.io/formula-riviera/)**
+
+[![Cockpit at night](docs/cockpit.jpg)](https://adwoagp.github.io/formula-riviera/)
 
 ## Play
 
-Download `index.html` and open it with a double click in Brave, Edge or Chrome. It needs a graphics card with WebGPU. The first start takes about 15 seconds.
+Open the link above in Brave, Edge or Chrome on a computer, or download `index.html` and open it with a double click. It needs a graphics card with WebGPU. The first start takes about 15 seconds.
 
 | Key | What it does |
 |---|---|
