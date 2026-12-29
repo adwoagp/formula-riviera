@@ -5,7 +5,7 @@ import { steerFor } from './steer.js';
 
 export class AI {
   /* lanes: { line:[L,0,R], k:[..], prof:[..] }; ch: character {pace, brk, agg, err, st} */
-  constructor(race, car, i, ch, lv) { Object.assign(this, { race, car, i, ch, lv }); this.lane = 0; this.want = 0; this.thr = this.brk = 0; this.think = i * .013; this.rn = rng(911 + i * 77 + (race.seed || 0)); this.form = 1; this.lap = -1; this.go = 0; this.err = 0; this.wide = 0; this.tgt = null; this.def = 0; this.hold = 0; this.off = 0; this.u = { rate: 3.2, tc: .9, abs: 1, yaw: 0, drs: 0, ers: .72 }; this.lift = 0; this.dw = 0; }
+  constructor(race, car, i, ch, lv) { Object.assign(this, { race, car, i, ch, lv }); this.lane = 0; this.want = 0; this.thr = this.brk = 0; this.think = i * .013; this.rn = rng(911 + i * 77 + (race.seed || 0)); this.form = 1; this.day = 1 + (this.rn() - .5) * .016; /* good and bad days: not always the same winner */ this.lap = -1; this.go = 0; this.err = 0; this.wide = 0; this.tgt = null; this.def = 0; this.hold = 0; this.off = 0; this.u = { rate: 3.2, tc: .9, abs: 1, yaw: 0, drs: 0, ers: .72 }; this.lift = 0; this.dw = 0; }
   start() { const q = clamp(this.ch.st + (this.rn() - .5) * .5, 0, 1); this.go = .16 + (1 - q) * .14 + this.rn() * .07; this.launch = lerp(.80, .97, q); this.lane0 = this.car.lat; }
   /* slow part of the thinking, about ten times a second */
   plan(dt) {
@@ -28,7 +28,7 @@ export class AI {
     if (dc < 60 && dc > 40 && this.err <= 0 && c.vx > 45 && !(ahead && ag < 25) && rn() < this.lv.err * this.ch.err * dt * (1 + 1.6 * R.wet)) { this.err = .20 + rn() * .22; this.wide = 1; R.emit({ t: 'mistake', c: this.i }); }
     this.aim = this.tgt ? this.want : this.def ? this.def * .85 : 0;
   }
-  pace() { return this.lv.pace * this.ch.pace * this.form * (this.car.tp ?? 1); }
+  pace() { return this.lv.pace * this.ch.pace * this.form * this.day * (this.car.tp ?? 1); }
   free(q, pref) { const R = this.race; for (const sd of [pref, -pref]) { let ok = true; const t = q.lat + sd * 2.6, i = R.T.at(Math.floor(q.s / R.T.DS)); if (t < -R.T.hl[i] + .9 || t > R.T.hr[i] - .9) ok = false; for (const r of R.cars) { if (r === this.car || r === q || r.gone || r.ghost > 0 || !ok) continue; let g = r.dist - this.car.dist; g -= Math.round(g / R.T.L) * R.T.L; if (g > -9 && g < 32 && Math.abs(r.lat + (r.vlat || 0) * .5 - t) < 2.4) ok = false; } if (ok) return sd; } return 0; }
   /* one short step: hands and feet */
   act(h, go) {

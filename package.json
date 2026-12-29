@@ -1,6 +1,6 @@
 {
   "name": "formula-riviera",
-  "version": "12.0.0",
+  "version": "14.0.0",
   "private": true,
   "description": "A realistic Formula One style racing game in one HTML file",
   "type": "module",

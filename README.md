@@ -20,7 +20,11 @@ Open the link above in Brave, Edge or Chrome on a computer, or download `index.h
 | C, R, H, M, Esc | Change view, back on the road, display, sound, pause |
 | Mouse wheel | Steering speed |
 
-30 real circuits and 6 invented ones, 19 rivals, day, night and rain, tyres that wear, pit stops and penalties.
+30 real circuits and 6 invented ones, 19 rivals, day, night and rain, tyres that wear, pit stops and penalties. A season of 24 races with points, TV cameras and a replay after each race.
+
+![Before the start](docs/grid.jpg)
+
+![Replay](docs/replay.jpg)
 
 ## Build
 
